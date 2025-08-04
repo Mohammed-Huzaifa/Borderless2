@@ -81,30 +81,27 @@ const FeaturedWorkCarousel: React.FC = () => {
   // Navigation Controls Component (reusable)
   const NavigationControls = () => (
     <>
-      {/* VIEW MORE Button */}
-      <button 
-        className="group relative inline-flex items-center justify-center text-base font-normal tracking-wide border border-black transition-all duration-300 ease-in-out overflow-hidden"
-        style={{ 
-          color: '#1A1A1A',
-          backgroundColor: '#FFFFFF',
-          width: '150px',
-          height: '48px',
-          borderRadius: '24px'
-        }}
-      >
-        <span className="transition-transform duration-300 group-hover:-translate-x-1">VIEW MORE</span>
-        
-        {/* Chevron Icon - Slides in from right on hover */}
-        <svg 
-          className="absolute right-4 w-4 h-4 opacity-0 transform translate-x-4 transition-all duration-300 ease-in-out group-hover:opacity-100 group-hover:translate-x-0"
-          fill="none" 
-          stroke="currentColor" 
-          viewBox="0 0 24 24"
-          strokeWidth={2}
+      {/* VIEW MORE Button Container */}
+      <div className="relative inline-block">
+        <button 
+          className="group relative flex items-center justify-start text-base font-normal tracking-wide border border-black bg-white text-black overflow-hidden transition-[width] duration-300 ease-in-out hover:w-[190px] w-[150px] h-12 rounded-[24px] px-6"
         >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
-      </button>
+          <span className="whitespace-nowrap">VIEW MORE</span>
+          
+          {/* Chevron Icon Container - positioned absolutely */}
+          <div className="absolute right-0 w-12 h-full flex items-center justify-center">
+            <svg 
+              className="w-4 h-4 opacity-0 transform translate-x-8 transition-all duration-300 ease-in-out group-hover:opacity-100 group-hover:translate-x-0"
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </button>
+      </div>
 
       {/* Arrow Navigation Controls */}
       <div className="flex gap-3">
