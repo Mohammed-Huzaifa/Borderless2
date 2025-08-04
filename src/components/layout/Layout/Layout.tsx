@@ -1,6 +1,7 @@
+// Layout.tsx - FIXED
 import React from 'react';
-import { Navigation } from '../Navigation';
-import { Footer } from '../Footer';
+// Removed Navigation import
+// import { Navigation } from '../Navigation';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -10,11 +11,11 @@ interface LayoutProps {
 const Layout: React.FC<LayoutProps> = ({ children, className = '' }) => {
   return (
     <div className={`min-h-screen ${className}`}>
-      <Navigation />
+      {/* Removed global Navigation */}
       <main>
         {children}
       </main>
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 };

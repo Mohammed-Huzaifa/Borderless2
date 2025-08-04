@@ -83,22 +83,16 @@ const FeaturedWorkCarousel: React.FC = () => {
     <>
       {/* VIEW MORE Button */}
       <button 
-        className="group inline-flex items-center border-2 border-black py-3 px-6 rounded-full text-base font-normal tracking-wide transition-all duration-300 hover:pr-12"
+        className="inline-flex items-center justify-center text-base font-normal tracking-wide"
         style={{ 
           color: '#1A1A1A',
-          backgroundColor: 'transparent'
+          backgroundColor: '#FFFFFF',
+          width: '150px',
+          height: '48px',
+          borderRadius: '0px'
         }}
       >
         <span>VIEW MORE</span>
-        {/* Arrow - Hidden by default, appears on hover */}
-        <svg 
-          className="w-5 h-5 ml-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-0 group-hover:translate-x-1" 
-          fill="none" 
-          stroke="currentColor" 
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-        </svg>
       </button>
 
       {/* Arrow Navigation Controls */}

@@ -1,86 +1,139 @@
 import React from 'react';
-import { Button } from '../../../ui/Button';
 
 const WhoWeAre: React.FC = () => {
+  const buttonHoverEnter = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const button = e.currentTarget;
+    const arrow = button.querySelector('.who-we-are-arrow') as HTMLElement;
+
+    // Expand padding to the right for hover effect
+    button.style.paddingRight = '3.5em'; // enough to accommodate the arrow
+    if (arrow) {
+      arrow.style.opacity = '1';
+      arrow.style.transform = 'translateX(0)';
+    }
+  };
+
+  const buttonHoverLeave = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const button = e.currentTarget;
+    const arrow = button.querySelector('.who-we-are-arrow') as HTMLElement;
+
+    // Reset to original padding
+    button.style.paddingRight = '2.2em';
+    if (arrow) {
+      arrow.style.opacity = '0';
+      arrow.style.transform = 'translateX(-1em)';
+    }
+  };
+
   return (
-    <section className="py-16 lg:px-[120px] px-4 bg-white">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-start">
-          
-          {/* Left Column - Compact Heading */}
-          <div>
-            <h2 
-              className="text-[#1A1A1A] mb-8"
+    <section
+      style={{
+        width: '100%',
+        background: '#FFFFFF',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: '96px 0', // Instead of fixed height
+      }}
+    >
+      <div
+        style={{
+          width: 1200,
+          display: 'flex',
+          gap: 24,
+        }}
+      >
+        {/* Title column */}
+        <div style={{ width: 486 }}>
+          <h2
+            style={{
+              fontFamily: 'Switzer, sans-serif',
+              fontSize: 40,
+              lineHeight: '120%',
+              fontWeight: 400,
+              color: '#000000',
+              margin: 0,
+            }}
+          >
+            Who we are?!
+          </h2>
+        </div>
+
+        {/* Content + Button column */}
+        <div
+          style={{
+            width: 690,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 40,
+          }}
+        >
+          <p
+            style={{
+              fontFamily: 'Switzer, sans-serif',
+              fontSize: 24,
+              lineHeight: '140%',
+              fontWeight: 400,
+              color: '#1A1A1A',
+              margin: 0,
+            }}
+          >
+            Borderless Creatives is a global design studio built for the future,
+            crafted with cost-effective experiences. We blend strategy,
+            storytelling, and aesthetics, powered by cross-border team. This isn't
+            just an agency. It's a new model for creative collaboration. Simple.
+            Efficient. And Borderless!
+          </p>
+
+          {/* CTA Button */}
+          <button
+            onMouseEnter={buttonHoverEnter}
+            onMouseLeave={buttonHoverLeave}
+            style={{
+              alignSelf: 'flex-start',
+              background: '#000000',
+              color: '#FFFFFF',
+              fontFamily: 'Switzer, sans-serif',
+              fontSize: 18,
+              fontWeight: 500,
+              lineHeight: '120%',
+              padding: '0.75em 2.2em',
+              borderRadius: 999,
+              border: 'none',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              position: 'relative',
+              overflow: 'hidden',
+              transition: 'all 0.3s ease-in-out',
+              whiteSpace: 'nowrap',
+              height: '48px',
+            }}
+          >
+            <span style={{ marginRight: '1.5em' }}>MORE ABOUT US</span>
+            <span
+              className="who-we-are-arrow"
               style={{
-                fontSize: '40px',
-                fontWeight: '400',
-                lineHeight: '120%',
-                fontFamily: 'Switzer, sans-serif'
+                position: 'absolute',
+                right: '1.8em',
+                display: 'inline-flex',
+                opacity: 0,
+                transform: 'translateX(-1em)',
+                transition: 'opacity 0.3s ease-in-out, transform 0.3s ease-in-out',
               }}
+              aria-hidden="true"
             >
-              Who We Are?
-            </h2>
-          </div>
-
-          {/* Right Column - Compact Content */}
-          <div className="space-y-4 md:space-y-5">
-            {/* Description Text */}
-            <p
-              className="text-[#5F5F5F] font-switzer font-normal lg:text-[24px] lg:leading-[140%]"
-            >
-              Borderless Creatives is a global <br className="md:hidden" /> 
-              design studio built for the future, <br className="md:hidden" /> 
-              crafted with cost-effective <br className="md:hidden" /> 
-              experiences. We blend strategy, <br className="md:hidden" /> 
-              storytelling, and aesthetics, powered <br className="md:hidden" /> 
-              by cross-border team. This isn't just an <br className="md:hidden" /> 
-              agency. It's a new model for creative <br className="md:hidden" /> 
-              collaboration. Simple. Efficient. <br className="md:hidden" /> 
-              And Borderless!
-            </p>
-
-            {/* CTA Button */}
-            <div className="pt-2 lg:pt-[40px]">
-              {/* Mobile Button */}
-              <div className="md:hidden">
-                <Button 
-                  variant="primary" 
-                  size="small"
-                  rightIcon={
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  }
-                  onClick={() => {
-                    console.log('Navigate to About page');
-                  }}
-                  className="font-medium tracking-wide"
-                >
-                  MORE ABOUT US
-                </Button>
-              </div>
-
-              {/* Desktop Button */}
-              <div className="hidden md:block">
-                <Button 
-                  variant="primary" 
-                  size="medium"
-                  onClick={() => {
-                    console.log('Navigate to About page');
-                  }}
-                  className="font-medium tracking-wide h-[48px] text-[18px] leading-[120%] px-[24px] transition-all duration-300 group"
-                  rightIcon={
-                    <svg className="w-[24px] h-[24px] ml-[8px] opacity-0 group-hover:opacity-100 transition-opacity duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  }
-                >
-                  MORE ABOUT US
-                </Button>
-              </div>
-            </div>
-          </div>
-
+              <img
+                src="/assets/images/icons/Rightchevron.svg"
+                alt="chevron"
+                style={{
+                  width: '16px',
+                  height: '16px',
+                  filter: 'brightness(0) invert(1)',
+                }}
+              />
+            </span>
+          </button>
         </div>
       </div>
     </section>
