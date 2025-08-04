@@ -83,16 +83,27 @@ const FeaturedWorkCarousel: React.FC = () => {
     <>
       {/* VIEW MORE Button */}
       <button 
-        className="inline-flex items-center justify-center text-base font-normal tracking-wide"
+        className="group relative inline-flex items-center justify-center text-base font-normal tracking-wide border border-black transition-all duration-300 ease-in-out overflow-hidden"
         style={{ 
           color: '#1A1A1A',
           backgroundColor: '#FFFFFF',
           width: '150px',
           height: '48px',
-          borderRadius: '0px'
+          borderRadius: '24px'
         }}
       >
-        <span>VIEW MORE</span>
+        <span className="transition-transform duration-300 group-hover:-translate-x-1">VIEW MORE</span>
+        
+        {/* Chevron Icon - Slides in from right on hover */}
+        <svg 
+          className="absolute right-4 w-4 h-4 opacity-0 transform translate-x-4 transition-all duration-300 ease-in-out group-hover:opacity-100 group-hover:translate-x-0"
+          fill="none" 
+          stroke="currentColor" 
+          viewBox="0 0 24 24"
+          strokeWidth={2}
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
       </button>
 
       {/* Arrow Navigation Controls */}
